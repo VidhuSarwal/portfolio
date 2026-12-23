@@ -1,5 +1,5 @@
 import contributionsData from '@/data/kernel-contributions.json';
-import { patchCount, type KernelContribution } from '@/app/kernel/kernel';
+import { isAccepted, patchCount, type KernelContribution } from '@/app/kernel/kernel';
 
 export type Experience = {
   id: string;
@@ -17,8 +17,7 @@ export type Experience = {
 // follows. Kernel figures are derived from the patch log so the card never
 // drifts from /kernel.
 const kernel = (contributionsData as { contributions: KernelContribution[] }).contributions;
-const kernelSent     = patchCount(kernel);
-const kernelAccepted = patchCount(kernel.filter((c) => c.status === 'merged'));
+const kernelAccepted = patchCount(kernel.filter(isAccepted));
 
 export const experiences: Experience[] = [
   {
@@ -38,10 +37,10 @@ export const experiences: Experience[] = [
     id: 'lkmp',
     company: 'Linux Foundation',
     role: 'Kernel Developer — LFX · Linux Kernel',
-    dateRange: 'Jun 2026 – Present',
+    dateRange: 'Jun 2026 – Nov 2026',
     year: '2026',
     description:
-      `${kernelSent} patches sent upstream through review on lore.kernel.org, ${kernelAccepted} accepted across IIO sensor drivers, staging and the NTFS3 filesystem, some backported to stable. Wrote a new IIO driver for the Benewake TF-Luna LiDAR over I2C, tested on a Raspberry Pi 4 — the 3-patch series is in review. Fixed an am2315 bug that read -0.1 °C as -3276.7.`,
+      `Graduated early from the LFX Linux Kernel program (Summer 2026 term). ${kernelAccepted} patches accepted through review on lore.kernel.org, across IIO sensor drivers, staging and the NTFS3 filesystem, most of the fixes backported to stable. Wrote a new IIO driver for the Benewake TF-Luna LiDAR over I2C, tested on a Raspberry Pi 4. The 3-patch series is applied to the IIO tree, with a MAINTAINERS entry for the driver. Fixed an am2315 bug that read -0.1 °C as -3276.7.`,
     tags: ['C', 'Linux Kernel', 'IIO', 'Device Tree', 'I2C', 'LKML'],
     logoSlug: 'linux',
     configKey: 'showLKMP',
